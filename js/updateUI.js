@@ -12,11 +12,11 @@ const updateUI = function (data) {
     let img = document.createElement("img");
     img.src = tour.image;
     img.alt = tour.title;
-
     let title = document.createElement("h2");
     title.textContent = tour.title;
     let desc = document.createElement("p");
-    desc.textContent = tour.desc;
+    desc.textContent =
+      tour.desc.length > 30 ? tour.desc.slice(0, 40) + "...more" : tour.desc;
     link.append(img, title, desc);
     listEl.append(li);
   });
